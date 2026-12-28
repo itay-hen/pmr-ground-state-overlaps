@@ -273,8 +273,9 @@ c++ -std=c++20 -O3 tests/ddword_series.cpp -o /tmp/pmr-series
 ```
 
 The plans in `ddwords/plans` contain all the runs of the article. `plan`, `controls`, `small` and `long` cover the
-lattices up to 32×32, `large`, `large16` and `projection` those from 48×48 to 96×96, `grids` 128×128 and 192×192, and
-`confirm96` the independent repetition at 96×96. Use a fresh output path for each call. The largest lattices take many
+lattices up to 32×32, `large`, `large16` and `projection` those from 48×48 to 96×96, `grids` 128×128 and 192×192,
+`confirm96` the independent repetition at 96×96, and `couplings` the runs at other values of Γ and with the vertical cut
+up to 256×256. Use a fresh output path for each call. The largest lattices take many
 CPU hours. `checkpoint.cpp` is a restartable driver for the same sampler, and `python3 tests/restart.py` checks that a
 restarted run reproduces an uninterrupted one byte for byte.
 The side orders q_l,q_r refer to the two doubled words. The decorated lengths
