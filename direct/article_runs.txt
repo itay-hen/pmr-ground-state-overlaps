@@ -23,3 +23,7 @@ q8 8 30000 2 pair --cluster --pair
 q44 8 30000 3 noslide --no-slide
 q24 8 5000 3 pieces --cluster --pieces
 q24 8 5000 3 pair --cluster --pair
+random_pair 2 30000 2 local --seed 592001
+random_pair 4 30000 2 local --seed 592001
+triangular_strip 2 30000 2 local --seed 592001
+triangular_strip 4 30000 2 local --seed 592001

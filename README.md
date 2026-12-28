@@ -1,6 +1,6 @@
-# Ground-state overlaps by permutation-matrix quantum Monte Carlo
+# Ground-state overlaps for arbitrary Hamiltonians
 
-Code for G. Kohanim and I. Hen, *Calculating ground-state overlaps with permutation-matrix quantum Monte Carlo*.
+Code for G. Kohanim and I. Hen, *Calculating ground-state overlaps for arbitrary Hamiltonians*.
 
 The squared overlap F of the ground states of two Hamiltonians H1 and H2 is measured directly, in a single simulation. Two copies
 of each projected state, |A> = exp(-beta H1/2)|+> and |B> = exp(-beta H2/2)|+>, are joined at an interface, and the two states
@@ -8,13 +8,13 @@ are interchanged on a region R of the system,
 
     Z_R = <A|<B| SWAP_R |A>|B> ,      F = Z_all / Z_empty .
 
-The simulation samples R together with the operator sequences, whose weights are exponential divided differences. The relative
+The simulation uses the permutation matrix representation (PMR) and samples R together with the sequences of permutation operators, whose weights are exponential divided differences. The relative
 weights of the empty and the full region give the overlap. The estimator is the same everywhere. The updates depend on the model.
 
 | Folder | Updates | Models |
 |---|---|---|
-| [`direct`](direct/README.md) | local updates and graph clusters, regions growing by spins or by pieces | any pair of Pauli Hamiltonians with nonpositive off-diagonal elements in a common basis; clusters for Z, ZZ, X and XX terms |
-| [`ddwords`](ddwords/README.md) | exchange of clusters between the two states in shuffled sequences | bipartite exchange model with severed bonds, used up to 192 x 192 spins |
+| [`direct`](direct/README.md) | local updates and graph clusters, regions growing by spins or by pieces | any pair of spin-1/2 Hamiltonians, with the signs of the weights included in the measurement if there is a sign problem; clusters for Z, ZZ, X and XX terms |
+| [`ddwords`](ddwords/README.md) | exchange of clusters between the two states in shuffled sequences | bipartite exchange model with severed bonds, used up to 256 x 256 spins |
 
 ## Quick start
 

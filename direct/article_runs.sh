@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rerun the calculations of the first table and the region profiles of the article into a new directory: article_runs.sh OUTDIR [MODEL-BETA-TAG]. Seeds are 70001+103r, r=0..11.
+# Rerun the calculations of the first table and the region profiles of the article into a new directory: article_runs.sh OUTDIR [MODEL-BETA-TAG]. Seeds are 70001+103r, r=0..11, unless an entry sets its own.
 # The two q24 jobs need more than 64 spins and use a second build.
 set -euo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; O=$1; ONLY=${2:-}; mkdir -p "$O"; O="$(cd "$O" && pwd)"
