@@ -15,6 +15,7 @@ weights of the empty and the full region give the overlap. The estimator is the 
 |---|---|---|
 | [`direct`](direct/README.md) | local updates and graph clusters, regions growing by spins or by pieces | any pair of spin-1/2 Hamiltonians, with the signs of the weights included in the measurement if there is a sign problem; clusters for Z, ZZ, X and XX terms |
 | [`ddwords`](ddwords/README.md) | exchange of clusters between the two states in shuffled sequences | bipartite exchange model with severed bonds, used up to 256 x 256 spins |
+| [`symmetric`](symmetric/README.md) | graph clusters, regions growing by parts of pieces, trial state with zero charge | the exchange model at Gamma = J, and the free-field calculation of the logarithmic term |
 
 ## Quick start
 
