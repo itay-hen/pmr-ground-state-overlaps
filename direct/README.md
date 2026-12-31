@@ -9,14 +9,14 @@ Let |A> = exp(-beta H1/2)|+> and |B> = exp(-beta H2/2)|+>. Two copies of each ar
 
     Z_s = <A|A><B|B>,     Z_x = <A|<B| SWAP |A>|B> = |<A|B>|^2,     F_beta = Z_x / Z_s .
 
-This is the method of the article and is selected with `--pair`. More generally, the states can be interchanged on a set R of sites only,
+This is the method of the article and is selected with `--pair --no-bias`: the two pairings are sampled with equal weights, the share of each is Y = |w| / (|w_s| + |w_x|) with its sign, and F = <Y_x>/<Y_s>. More generally, the states can be interchanged on a set R of sites only,
 
     Z_R = <A|<B| SWAP_R |A>|B>,     Z_empty = Z_s,     Z_all = Z_x .
 
 The program samples the sum over nested regions R of eta_R Z_R, from the empty set to all the sites. With `--pair` these are the empty and the full region alone. In every sweep it
 computes the weights of all regions for the present configuration, records their normalized shares Y_R, and draws the next
 region from them. Then ln F = ln <Y_all>/<Y_empty> - ln eta_all/eta_empty, and the whole profile Z_R comes along. The biases
-eta are adapted during the first four fifths of the warm-up and then frozen.
+eta are adapted during the first four fifths of the warm-up and then frozen, unless `--no-bias` keeps them equal.
 
 A configuration has two basis states at the interface and four open PMR operator sequences with free ends, whose weights are
 exponential divided differences. No imaginary times belong to it.
@@ -39,7 +39,7 @@ exponential divided differences. No imaginary times belong to it.
 * Clusters: the same lift to times, then a graph for every vertex, with relations of either sign between spins. The shares
   are counted from the graph, which lowers the noise.
 
-`--pair` interchanges the entire system in one step, as in the main text of the article. For very small overlaps, `--pieces` interchanges whole connected pieces of H2 one after another and
+`--pair` interchanges the entire system in one step, and `--no-bias` keeps all the biases eta equal instead of adapting them. Together they give the estimator of the main text of the article, which has no adjustable parameters. For very small overlaps, `--pieces` interchanges whole connected pieces of H2 one after another and
 `--regions K` uses K steps. The default without any of these options adds one site at a time. `--no-slide` switches off the passage of operators through the interface, for comparison only. Use `--pieces` on large lattices, where a region that cuts
 through a piece has a very small Z_R.
 
@@ -51,7 +51,7 @@ directly. It exchanges clusters between the replicas in shuffled sequences and i
 ```
 direct/build.sh                       # -DNMAX=256 for more than 64 spins
 python3 tools/make_model.py --Lx 4 --Ly 4 --vcut 2 --hcut 2 --out models/4x4
-direct/build/overlap_direct models/4x4/H1.txt models/4x4/H2.txt --beta 8 --warm 3000 --sweeps 12000 --runs 12 --threads 4 --pair --cluster --out runs.jsonl
+direct/build/overlap_direct models/4x4/H1.txt models/4x4/H2.txt --beta 8 --warm 3000 --sweeps 12000 --runs 12 --threads 4 --pair --no-bias --cluster --out runs.jsonl
 python3 direct/exact.py models/4x4/H1.txt models/4x4/H2.txt 8 exact.json      # up to about 20 spins
 python3 direct/analyze.py runs.jsonl exact.json
 ```
@@ -69,6 +69,6 @@ exact diagonalization. The models include frustrated couplings with fields, stat
 
 ## Runs of the article
 
-`article_runs.sh OUTDIR` repeats the small-system tests, with the interchange of the entire system and two sets of seeds per entry, and the runs of the appendix on intermediate regions, with the parameters in `article_runs.txt`
-and the Hamiltonians in `models/`. A single entry is selected by its name, e.g. `article_runs.sh out ring-4-cluster`. The names of the runs with intermediate regions contain `regions` or `pieces`, and `ring-4-long` is the long check of the four-spin ring.
+`article_runs.sh OUTDIR` repeats the small-system tests, with the interchange of the entire system at equal weights and two sets of seeds per entry, three repetitions, and the runs of the appendix on intermediate regions, with the parameters in `article_runs.txt`
+and the Hamiltonians in `models/`. A single entry is selected by its name, e.g. `article_runs.sh out ring-4-cluster`. The names of the runs with intermediate regions contain `regions` or `pieces`, and those of the repetitions end in `3`.
 `chain_reference.py` gives the free-fermion values for the chains.

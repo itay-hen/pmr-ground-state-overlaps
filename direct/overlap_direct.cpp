@@ -7,13 +7,13 @@
 #include <thread>
 using namespace direct;
 int main(int argc,char** argv) try {
-    std::vector<std::string> file; Options o; long warm=2000,sweeps=10000; int runs=1,threads=1,bins=32; uint64_t seed=1; std::string out,ckpt,resume;
+    std::vector<std::string> file; Options o; long warm=2000,sweeps=10000; int runs=1,threads=1,bins=32; bool nobias=false; uint64_t seed=1; std::string out,ckpt,resume;
     for (int i=1;i<argc;++i) {
         std::string a=argv[i]; auto val=[&]() -> std::string { if (++i>=argc) throw std::runtime_error("missing value after "+a); return argv[i]; };
         if (a=="--beta") o.beta=std::stod(val()); else if (a=="--warm") warm=std::stol(val()); else if (a=="--sweeps") sweeps=std::stol(val());
         else if (a=="--runs") runs=std::stoi(val()); else if (a=="--threads") threads=std::stoi(val()); else if (a=="--seed") seed=std::stoull(val());
         else if (a=="--local") o.local=std::stoi(val()); else if (a=="--block") o.block=std::stod(val()); else if (a=="--no-block") o.blocks=false; else if (a=="--no-moves") o.moves=false;
-        else if (a=="--regions") o.regions=std::stoi(val()); else if (a=="--cluster") { o.cluster=true; o.moves=o.blocks=false; } else if (a=="--cluster-and-local") o.cluster=true; else if (a=="--pair") o.pair=true; else if (a=="--pieces") o.pieces=true; else if (a=="--no-slide") o.slide=false; else if (a=="--out") out=val();
+        else if (a=="--regions") o.regions=std::stoi(val()); else if (a=="--cluster") { o.cluster=true; o.moves=o.blocks=false; } else if (a=="--cluster-and-local") o.cluster=true; else if (a=="--pair") o.pair=true; else if (a=="--no-bias") nobias=true; else if (a=="--pieces") o.pieces=true; else if (a=="--no-slide") o.slide=false; else if (a=="--out") out=val();
         else if (a=="--checkpoint") ckpt=val(); else if (a=="--resume") resume=val();
         else if (a[0]=='-') throw std::runtime_error("unknown option "+a); else file.push_back(a);
     }
@@ -24,8 +24,8 @@ int main(int argc,char** argv) try {
     auto work=[&] { for (int r;(r=next++)<runs;) try {
         const uint64_t id=seed+103*uint64_t(r); Sampler S(M,o,id); const int K=int(S.regions.size());
         if (!resume.empty()) { std::ifstream in(resume+"."+std::to_string(id)); if (!in) throw std::runtime_error("no checkpoint for seed "+std::to_string(id)); S.load(in); }
-        else for (long n=1;n<=warm;++n) {                      // biases are adapted in the first four fifths, then frozen
-            S.sweep(); if (5*n>4*warm) continue;
+        else for (long n=1;n<=warm;++n) {                      // biases are adapted in the first four fifths, then frozen; with --no-bias they stay equal
+            S.sweep(); if (5*n>4*warm || nobias) continue;
             const double g=1/(n+20.+K); for (int k=0;k<K;++k) S.eta[k]-=g*(K*S.share[k]-1);
         }
         std::fill(S.tried,S.tried+Sampler::NMOVE,0); std::fill(S.taken,S.taken+Sampler::NMOVE,0);

@@ -34,6 +34,8 @@ strong_exchange 4 15000 --cluster
 chain8 8 30000 --cluster
 square3 4 4000 --cluster-and-local
 quad4 8 12000 --cluster --pair
+quad4 8 12000 --cluster --pair --no-bias
+ring 4 40000 --pair --no-bias
 quad4 8 12000 --cluster --pieces
 L
 # A resumed run must continue exactly as the uninterrupted state: two resumptions of one checkpoint agree.
