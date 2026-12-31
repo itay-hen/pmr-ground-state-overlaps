@@ -1,29 +1,78 @@
-ring 4 200000 1 local
-ring 6 200000 1 local
-v44 4 30000 2 local
-q44 8 30000 3 local
-frustrated_fields 4 150000 2 local
-xy_chain 4 200000 2 local
-strong_exchange 4 12000 3 local
-v45 8 20000 3 local
-q6 8 10000 3 local
-ring 4 200000 1 cluster --cluster
-ring 6 200000 1 cluster --cluster
-v44 4 100000 2 cluster --cluster
-q44 8 100000 2 cluster --cluster
-v45 8 60000 2 cluster --cluster
-frustrated_fields 4 200000 1 cluster --cluster
-strong_exchange 4 60000 2 cluster --cluster
-q6 8 40000 2 cluster --cluster
-q8 8 30000 3 cluster --cluster
-c32 8 60000 2 cluster --cluster
-c64 16 20000 3 cluster --cluster --pieces
+ring 4 200000 1 local --pair --seed 610001
+ring 4 200000 1 local2 --pair --seed 720001
+ring 6 200000 1 local --pair --seed 610001
+ring 6 200000 1 local2 --pair --seed 720001
+v44 4 30000 2 local --pair --seed 610001
+v44 4 30000 2 local2 --pair --seed 720001
+q44 8 30000 3 local --pair --seed 610001
+q44 8 30000 3 local2 --pair --seed 720001
+frustrated_fields 4 150000 2 local --pair --seed 610001
+frustrated_fields 4 150000 2 local2 --pair --seed 720001
+xy_chain 4 200000 2 local --pair --seed 610001
+xy_chain 4 200000 2 local2 --pair --seed 720001
+strong_exchange 4 12000 3 local --pair --seed 610001
+strong_exchange 4 12000 3 local2 --pair --seed 720001
+v45 8 20000 3 local --pair --seed 610001
+v45 8 20000 3 local2 --pair --seed 720001
+q6 8 10000 3 local --pair --seed 610001
+q6 8 10000 3 local2 --pair --seed 720001
+ring 4 200000 1 cluster --pair --cluster --seed 610001
+ring 4 200000 1 cluster2 --pair --cluster --seed 720001
+ring 6 200000 1 cluster --pair --cluster --seed 610001
+ring 6 200000 1 cluster2 --pair --cluster --seed 720001
+v44 4 100000 2 cluster --pair --cluster --seed 610001
+v44 4 100000 2 cluster2 --pair --cluster --seed 720001
+q44 8 100000 2 cluster --pair --cluster --seed 610001
+q44 8 100000 2 cluster2 --pair --cluster --seed 720001
+v45 8 60000 2 cluster --pair --cluster --seed 610001
+v45 8 60000 2 cluster2 --pair --cluster --seed 720001
+frustrated_fields 4 200000 1 cluster --pair --cluster --seed 610001
+frustrated_fields 4 200000 1 cluster2 --pair --cluster --seed 720001
+strong_exchange 4 60000 2 cluster --pair --cluster --seed 610001
+strong_exchange 4 60000 2 cluster2 --pair --cluster --seed 720001
+q6 8 40000 2 cluster --pair --cluster --seed 610001
+q6 8 40000 2 cluster2 --pair --cluster --seed 720001
+q8 8 30000 3 cluster --pair --cluster --seed 610001
+q8 8 30000 3 cluster2 --pair --cluster --seed 720001
+c32 8 60000 2 cluster --pair --cluster --seed 610001
+c32 8 60000 2 cluster2 --pair --cluster --seed 720001
+c64 16 20000 3 cluster --pair --cluster --seed 610001
+c64 16 20000 3 cluster2 --pair --cluster --seed 720001
+random_pair 2 30000 2 local --pair --seed 610001
+random_pair 2 30000 2 local2 --pair --seed 720001
+random_pair 4 30000 2 local --pair --seed 610001
+random_pair 4 30000 2 local2 --pair --seed 720001
+triangular_strip 2 30000 2 local --pair --seed 610001
+triangular_strip 2 30000 2 local2 --pair --seed 720001
+triangular_strip 4 30000 2 local --pair --seed 610001
+triangular_strip 4 30000 2 local2 --pair --seed 720001
+q44 8 30000 3 noslide --pair --no-slide --seed 610001
+ring 4 1200000 12 long --pair --warm 20000 --runs 48 --seed 1500001
+q24 8 5000 3 pair --cluster --pair
+ring 4 200000 1 regions-local
+ring 6 200000 1 regions-local
+v44 4 30000 2 regions-local
+q44 8 30000 3 regions-local
+frustrated_fields 4 150000 2 regions-local
+xy_chain 4 200000 2 regions-local
+strong_exchange 4 12000 3 regions-local
+v45 8 20000 3 regions-local
+q6 8 10000 3 regions-local
+ring 4 200000 1 regions-cluster --cluster
+ring 6 200000 1 regions-cluster --cluster
+v44 4 100000 2 regions-cluster --cluster
+q44 8 100000 2 regions-cluster --cluster
+v45 8 60000 2 regions-cluster --cluster
+frustrated_fields 4 200000 1 regions-cluster --cluster
+strong_exchange 4 60000 2 regions-cluster --cluster
+q6 8 40000 2 regions-cluster --cluster
+q8 8 30000 3 regions-cluster --cluster
+c32 8 60000 2 regions-cluster --cluster
+c64 16 20000 3 regions-cluster --cluster --pieces
 q8 8 30000 2 pieces --cluster --pieces
 q8 8 30000 2 pair --cluster --pair
-q44 8 30000 3 noslide --no-slide
 q24 8 5000 3 pieces --cluster --pieces
-q24 8 5000 3 pair --cluster --pair
-random_pair 2 30000 2 local --seed 592001
-random_pair 4 30000 2 local --seed 592001
-triangular_strip 2 30000 2 local --seed 592001
-triangular_strip 4 30000 2 local --seed 592001
+random_pair 2 30000 2 regions-local --seed 592001
+random_pair 4 30000 2 regions-local --seed 592001
+triangular_strip 2 30000 2 regions-local --seed 592001
+triangular_strip 4 30000 2 regions-local --seed 592001
