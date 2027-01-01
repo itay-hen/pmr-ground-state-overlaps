@@ -1,56 +1,104 @@
-ring 4 200000 1 local --pair --no-bias --seed 610001
-ring 4 200000 1 local2 --pair --no-bias --seed 720001
-ring 6 200000 1 local --pair --no-bias --seed 610001
-ring 6 200000 1 local2 --pair --no-bias --seed 720001
-v44 4 30000 2 local --pair --no-bias --seed 610001
-v44 4 30000 2 local2 --pair --no-bias --seed 720001
-q44 8 30000 3 local --pair --no-bias --seed 610001
-q44 8 30000 3 local2 --pair --no-bias --seed 720001
-frustrated_fields 4 150000 2 local --pair --no-bias --seed 610001
-frustrated_fields 4 150000 2 local2 --pair --no-bias --seed 720001
-xy_chain 4 200000 2 local --pair --no-bias --seed 610001
-xy_chain 4 200000 2 local2 --pair --no-bias --seed 720001
-strong_exchange 4 12000 3 local --pair --no-bias --seed 610001
-strong_exchange 4 12000 3 local2 --pair --no-bias --seed 720001
-v45 8 20000 3 local --pair --no-bias --seed 610001
-v45 8 20000 3 local2 --pair --no-bias --seed 720001
-q6 8 10000 3 local --pair --no-bias --seed 610001
-q6 8 10000 3 local2 --pair --no-bias --seed 720001
-ring 4 200000 1 cluster --pair --no-bias --cluster --seed 610001
+ring 4 400000 1 localA --pair --no-bias --seed 910001
+ring 4 400000 1 localB --pair --no-bias --seed 920001
+ring 4 400000 1 localC --pair --no-bias --seed 930001
+ring 4 400000 1 localD --pair --no-bias --seed 940001
+ring 6 400000 1 localA --pair --no-bias --seed 910001
+ring 6 400000 1 localB --pair --no-bias --seed 920001
+ring 6 400000 1 localC --pair --no-bias --seed 930001
+ring 6 400000 1 localD --pair --no-bias --seed 940001
+v44 4 60000 2 localA --pair --no-bias --seed 910001
+v44 4 60000 2 localB --pair --no-bias --seed 920001
+v44 4 60000 2 localC --pair --no-bias --seed 930001
+v44 4 60000 2 localD --pair --no-bias --seed 940001
+q44 8 60000 3 localA --pair --no-bias --seed 910001
+q44 8 60000 3 localB --pair --no-bias --seed 920001
+q44 8 60000 3 localC --pair --no-bias --seed 930001
+q44 8 60000 3 localD --pair --no-bias --seed 940001
+frustrated_fields 4 300000 2 localA --pair --no-bias --seed 910001
+frustrated_fields 4 300000 2 localB --pair --no-bias --seed 920001
+frustrated_fields 4 300000 2 localC --pair --no-bias --seed 930001
+frustrated_fields 4 300000 2 localD --pair --no-bias --seed 940001
+xy_chain 4 400000 2 localA --pair --no-bias --seed 910001
+xy_chain 4 400000 2 localB --pair --no-bias --seed 920001
+xy_chain 4 400000 2 localC --pair --no-bias --seed 930001
+xy_chain 4 400000 2 localD --pair --no-bias --seed 940001
+strong_exchange 4 24000 3 localA --pair --no-bias --seed 910001
+strong_exchange 4 24000 3 localB --pair --no-bias --seed 920001
+strong_exchange 4 24000 3 localC --pair --no-bias --seed 930001
+strong_exchange 4 24000 3 localD --pair --no-bias --seed 940001
+v45 8 40000 3 localA --pair --no-bias --seed 910001
+v45 8 40000 3 localB --pair --no-bias --seed 920001
+v45 8 40000 3 localC --pair --no-bias --seed 930001
+v45 8 40000 3 localD --pair --no-bias --seed 940001
+q6 8 20000 3 localA --pair --no-bias --seed 910001
+q6 8 20000 3 localB --pair --no-bias --seed 920001
+q6 8 20000 3 localC --pair --no-bias --seed 930001
+q6 8 20000 3 localD --pair --no-bias --seed 940001
+ring 4 200000 1 cluster1 --pair --no-bias --cluster --seed 610001
 ring 4 200000 1 cluster2 --pair --no-bias --cluster --seed 720001
-ring 6 200000 1 cluster --pair --no-bias --cluster --seed 610001
+ring 4 200000 1 cluster3 --pair --no-bias --cluster --seed 950001
+ring 4 200000 1 cluster4 --pair --no-bias --cluster --seed 960001
+ring 6 200000 1 cluster1 --pair --no-bias --cluster --seed 610001
 ring 6 200000 1 cluster2 --pair --no-bias --cluster --seed 720001
-v44 4 100000 2 cluster --pair --no-bias --cluster --seed 610001
+ring 6 200000 1 cluster3 --pair --no-bias --cluster --seed 950001
+ring 6 200000 1 cluster4 --pair --no-bias --cluster --seed 960001
+v44 4 100000 2 cluster1 --pair --no-bias --cluster --seed 610001
 v44 4 100000 2 cluster2 --pair --no-bias --cluster --seed 720001
-q44 8 100000 2 cluster --pair --no-bias --cluster --seed 610001
+v44 4 100000 2 cluster3 --pair --no-bias --cluster --seed 950001
+v44 4 100000 2 cluster4 --pair --no-bias --cluster --seed 960001
+q44 8 100000 2 cluster1 --pair --no-bias --cluster --seed 610001
 q44 8 100000 2 cluster2 --pair --no-bias --cluster --seed 720001
-v45 8 60000 2 cluster --pair --no-bias --cluster --seed 610001
+q44 8 100000 2 cluster3 --pair --no-bias --cluster --seed 950001
+q44 8 100000 2 cluster4 --pair --no-bias --cluster --seed 960001
+v45 8 60000 2 cluster1 --pair --no-bias --cluster --seed 610001
 v45 8 60000 2 cluster2 --pair --no-bias --cluster --seed 720001
-frustrated_fields 4 200000 1 cluster --pair --no-bias --cluster --seed 610001
+v45 8 60000 2 cluster3 --pair --no-bias --cluster --seed 950001
+v45 8 60000 2 cluster4 --pair --no-bias --cluster --seed 960001
+frustrated_fields 4 200000 1 cluster1 --pair --no-bias --cluster --seed 610001
 frustrated_fields 4 200000 1 cluster2 --pair --no-bias --cluster --seed 720001
-strong_exchange 4 60000 2 cluster --pair --no-bias --cluster --seed 610001
+frustrated_fields 4 200000 1 cluster3 --pair --no-bias --cluster --seed 950001
+frustrated_fields 4 200000 1 cluster4 --pair --no-bias --cluster --seed 960001
+strong_exchange 4 60000 2 cluster1 --pair --no-bias --cluster --seed 610001
 strong_exchange 4 60000 2 cluster2 --pair --no-bias --cluster --seed 720001
-q6 8 40000 2 cluster --pair --no-bias --cluster --seed 610001
+strong_exchange 4 60000 2 cluster3 --pair --no-bias --cluster --seed 950001
+strong_exchange 4 60000 2 cluster4 --pair --no-bias --cluster --seed 960001
+q6 8 40000 2 cluster1 --pair --no-bias --cluster --seed 610001
 q6 8 40000 2 cluster2 --pair --no-bias --cluster --seed 720001
-q8 8 30000 3 cluster --pair --no-bias --cluster --seed 610001
+q6 8 40000 2 cluster3 --pair --no-bias --cluster --seed 950001
+q6 8 40000 2 cluster4 --pair --no-bias --cluster --seed 960001
+q8 8 30000 3 cluster1 --pair --no-bias --cluster --seed 610001
 q8 8 30000 3 cluster2 --pair --no-bias --cluster --seed 720001
-c32 8 60000 2 cluster --pair --no-bias --cluster --seed 610001
+q8 8 30000 3 cluster3 --pair --no-bias --cluster --seed 950001
+q8 8 30000 3 cluster4 --pair --no-bias --cluster --seed 960001
+c32 8 60000 2 cluster1 --pair --no-bias --cluster --seed 610001
 c32 8 60000 2 cluster2 --pair --no-bias --cluster --seed 720001
-c64 16 20000 3 cluster --pair --no-bias --cluster --seed 610001
+c32 8 60000 2 cluster3 --pair --no-bias --cluster --seed 950001
+c32 8 60000 2 cluster4 --pair --no-bias --cluster --seed 960001
+c64 16 20000 3 cluster1 --pair --no-bias --cluster --seed 610001
 c64 16 20000 3 cluster2 --pair --no-bias --cluster --seed 720001
-random_pair 2 30000 2 local --pair --no-bias --seed 610001
-random_pair 2 30000 2 local2 --pair --no-bias --seed 720001
-random_pair 4 30000 2 local --pair --no-bias --seed 610001
-random_pair 4 30000 2 local2 --pair --no-bias --seed 720001
-triangular_strip 2 30000 2 local --pair --no-bias --seed 610001
-triangular_strip 2 30000 2 local2 --pair --no-bias --seed 720001
-triangular_strip 4 30000 2 local --pair --no-bias --seed 610001
-triangular_strip 4 30000 2 local2 --pair --no-bias --seed 720001
+c64 16 20000 3 cluster3 --pair --no-bias --cluster --seed 950001
+c64 16 20000 3 cluster4 --pair --no-bias --cluster --seed 960001
+random_pair 2 60000 2 localA --pair --no-bias --seed 910001
+random_pair 2 60000 2 localB --pair --no-bias --seed 920001
+random_pair 2 60000 2 localC --pair --no-bias --seed 930001
+random_pair 2 60000 2 localD --pair --no-bias --seed 940001
+random_pair 4 60000 2 localA --pair --no-bias --seed 910001
+random_pair 4 60000 2 localB --pair --no-bias --seed 920001
+random_pair 4 60000 2 localC --pair --no-bias --seed 930001
+random_pair 4 60000 2 localD --pair --no-bias --seed 940001
+triangular_strip 2 60000 2 localA --pair --no-bias --seed 910001
+triangular_strip 2 60000 2 localB --pair --no-bias --seed 920001
+triangular_strip 2 60000 2 localC --pair --no-bias --seed 930001
+triangular_strip 2 60000 2 localD --pair --no-bias --seed 940001
+triangular_strip 4 60000 2 localA --pair --no-bias --seed 910001
+triangular_strip 4 60000 2 localB --pair --no-bias --seed 920001
+triangular_strip 4 60000 2 localC --pair --no-bias --seed 930001
+triangular_strip 4 60000 2 localD --pair --no-bias --seed 940001
+q44 8 30000 3 passage --pair --no-bias --seed 610001
 q44 8 30000 3 noslide --pair --no-bias --no-slide --seed 610001
-v45 8 80000 2 local3 --pair --no-bias --seed 830001
-strong_exchange 4 48000 2 local3 --pair --no-bias --seed 830001
-v44 4 100000 2 cluster3 --pair --cluster --no-bias --seed 830001
-q24 8 5000 3 cluster --pair --cluster --no-bias --seed 610001
+q24 8 5000 3 cluster1 --pair --no-bias --cluster --seed 610001
+q24 8 5000 3 cluster3 --pair --no-bias --cluster --seed 950001
+q24 8 5000 3 cluster4 --pair --no-bias --cluster --seed 960001
 ring 4 200000 1 regions-local
 ring 6 200000 1 regions-local
 v44 4 30000 2 regions-local

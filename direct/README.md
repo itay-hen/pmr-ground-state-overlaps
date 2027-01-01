@@ -69,6 +69,6 @@ exact diagonalization. The models include frustrated couplings with fields, stat
 
 ## Runs of the article
 
-`article_runs.sh OUTDIR` repeats the small-system tests, with the interchange of the entire system at equal weights and two sets of seeds per entry, three repetitions, and the runs of the appendix on intermediate regions, with the parameters in `article_runs.txt`
-and the Hamiltonians in `models/`. A single entry is selected by its name, e.g. `article_runs.sh out ring-4-cluster`. The names of the runs with intermediate regions contain `regions` or `pieces`, and those of the repetitions end in `3`.
+`article_runs.sh OUTDIR` repeats the small-system tests, with the interchange of the entire system at equal weights and four sets of seeds per entry, and the runs of the appendix on intermediate regions, with the parameters in `article_runs.txt`
+and the Hamiltonians in `models/`. A single entry is selected by its name, e.g. `article_runs.sh out ring-4-cluster`. The names of the runs with intermediate regions contain `regions` or `pieces`.
 `chain_reference.py` gives the free-fermion values for the chains.
