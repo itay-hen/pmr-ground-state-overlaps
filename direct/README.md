@@ -72,3 +72,6 @@ exact diagonalization. The models include frustrated couplings with fields, stat
 `article_runs.sh OUTDIR` repeats the small-system tests, with the interchange of the entire system at equal weights and four sets of seeds per entry, and the runs of the appendix on intermediate regions, with the parameters in `article_runs.txt`
 and the Hamiltonians in `models/`. A single entry is selected by its name, e.g. `article_runs.sh out ring-4-cluster`. The names of the runs with intermediate regions contain `regions` or `pieces`.
 `chain_reference.py` gives the free-fermion values for the chains.
+
+`ising_runs.sh OUTDIR` repeats the calculations for the transverse-field Ising model on periodic square lattices, in which the two Hamiltonians differ in the field on every site, with the parameters in `ising_runs.txt`. The input files are written by `make_ising.py L G1 G2 DIR`.
+A single entry is selected by its size, first field and projection length, e.g. `ising_runs.sh out 8-2.9-16`. The eleven 16×16 entries take about three CPU hours each.
